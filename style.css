@@ -147,3 +147,32 @@ p { transform: translateZ(20px); }
 .slide-btn:hover {
   background: rgba(0,0,0,0.7);
 }
+
+/* 연락처 영역 */
+.contact-info {
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+/* 한 줄 정렬 */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: #aaa;
+  overflow: visible;        /* 👉 잘림 방지 */
+}
+
+/* SVG 아이콘 */
+.contact-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;           /* 👉 찌그러짐 방지 */
+  overflow: visible;
+}
+
+/* 혹시 카드에서 잘리는 경우 대비 */
+.card {
+  overflow: visible;
+}
