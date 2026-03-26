@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코어디엑스아이 Profile</title>
+
+<style>
+:root {
+  --bg: #0d0d0d;
+  --card: rgba(255,255,255,0.05);
+  --text: #ffffff;
+  --btn: linear-gradient(45deg, #4f6cff, #7d2ce6);
+}
+
+.light-mode {
+  --bg: #f5f5f5;
+  --card: rgba(255,255,255,0.7);
+  --text: #111;
+  --btn: linear-gradient(45deg, #007bff, #00c6ff);
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  perspective: 1000px;
+  transition: 0.3s;
+}
+
+/* 카드 */
+.card {
+  width: 340px;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  background: var(--card);
+  backdrop-filter: blur(15px);
+  transform-style: preserve-3d;
+  transition: 0.2s;
+}
+
+/* 프로필 */
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #4280b8;
+  transform: translateZ(40px);
+}
+
+/* 텍스트 */
+h1 { transform: translateZ(30px); }
+p { transform: translateZ(20px); }
+
+/* 버튼 */
+.link {
+  display: block;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #fff;
+  background: var(--btn);
+  transform: translateZ(25px);
+  transition: 0.3s;
+}
+
+.link:hover {
+  transform: translateY(-3px) translateZ(25px);
+}
+
+/* 다크모드 버튼 */
+.toggle-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+/* 🔥 마우스 글로우 */
+.cursor-glow {
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(25px);
+  z-index: 9999;
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" id="modeBtn" onclick="toggleMode()">🌙</button>
+
+<div class="cursor-glow"></div>
+
+<div class="card" id="card">
+  <img src="프로필이미지.jpg" class="profile-img">
+  <h1>코어디엑스아이</h1>
+  <p>소프트웨어개발 / AI 개발</p>
+
+  <a href="#" class="link">Instagram</a>
+  <a href="#" class="link">Shop</a>
+  <a href="#" class="link">Contact</a>
+</div>
+
+<script>
+// 다크모드 토글
+function toggleMode() {
+  const body = document.body;
+  const btn = document.getElementById("modeBtn");
+
+  body.classList.toggle("light-mode");
+
+  if (body.classList.contains("light-mode")) {
+    localStorage.setItem("theme", "light");
+    btn.textContent = "☀️";
+  } else {
+    localStorage.setItem("theme", "dark");
+    btn.textContent = "🌙";
+  }
+}
+
+// 초기 상태
+window.onload = function() {
+  const btn = document.getElementById("modeBtn");
+
+  if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light-mode");
+    btn.textContent = "☀️";
+  } else {
+    btn.textContent = "🌙";
+  }
+};
+
+const card = document.getElementById("card");
+const glow = document.querySelector(".cursor-glow");
+
+// 카드 + 빛 효과
+card.addEventListener("mousemove", (e) => {
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+
+  const rotateX = -(y - centerY) / 15;
+  const rotateY = (x - centerX) / 15;
+
+  card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+  const percentX = (x / rect.width) * 100;
+  const percentY = (y / rect.height) * 100;
+
+  const isLight = document.body.classList.contains("light-mode");
+
+  const lightColor = isLight
+    ? "rgba(255,140,0,0.3)"
+    : "rgba(255,255,255,0.15)";
+
+  card.style.background = `
+    radial-gradient(circle at ${percentX}% ${percentY},
+    ${lightColor},
+    var(--card))
+  `;
+});
+
+// 카드 리셋
+card.addEventListener("mouseleave", () => {
+  card.style.transform = "rotateX(0) rotateY(0)";
+  card.style.background = "var(--card)";
+});
+
+// 마우스 글로우
+document.addEventListener("mousemove", (e) => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+
+  const isLight = document.body.classList.contains("light-mode");
+
+  glow.style.background = isLight
+    ? "radial-gradient(circle, rgba(255,140,0,0.35), transparent)"
+    : "radial-gradient(circle, rgba(255,255,255,0.2), transparent)";
+});
+</script>
+
+</body>
+</html>
